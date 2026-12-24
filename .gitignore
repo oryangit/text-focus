@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+# copies made by tools/sync.sh
+demo/ui.js
+demo/tables.js
+demo/card.js
+demo/textfocus.js
+demo/context.js

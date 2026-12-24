@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Text Focus</title><link rel="icon" href="icon32.png">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #181b20); --ink: light-dark(#1b1f24, #f1f2f4); --soft: light-dark(#5b6470, #a9b0bc); --line: light-dark(#dfe3e6, #3b404b); --field: light-dark(#858e99, #878f9e); --main: light-dark(#0b6b60, #5fd0bd); --tint: light-dark(#e6f4f1, #1f3431); }
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif }
+header, main > section { padding: 40px max(24px, calc(50vw - 480px)) }
+header { background: var(--tint); display: grid; grid-template-columns: 72px 1fr; gap: 0 20px; align-items: center }
+header img { width: 96px; height: 96px; margin: -12px }
+h1 { font-size: 34px; line-height: 1.15; margin: 0; letter-spacing: -.01em }
+header p { margin: 4px 0 0; color: var(--soft); max-width: 60ch }
+h2 { font-size: 22px; line-height: 1.25; margin: 0 0 6px }
+h2 + p { margin: 0 0 20px; color: var(--soft); max-width: 65ch }
+section + section { border-top: 1px solid var(--line) }
+#blocked { background: light-dark(#fff4cc, #3b3318); padding: 14px max(24px, calc(50vw - 480px)); margin: 0 }
+.try { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: start }
+.try article { font: 18px/1.7 Georgia, serif } .try p { margin: 0 0 1em }
+table { border-collapse: collapse; width: 100%; font-size: 15px } th, td { text-align: start; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line) }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 60px; border-bottom: 1px solid var(--line) }
+.row span { color: var(--soft); font-size: 14px; display: block }
+.row > :last-child { flex: none }
+input[type=checkbox] { appearance: none; width: 46px; height: 26px; border-radius: 13px; background: var(--field); position: relative; cursor: pointer; transition: background .15s; margin: 0 }
+input[type=checkbox]::after { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: left .15s }
+input[type=checkbox]:checked { background: light-dark(#0b6b60, #2c9c8a) } input[type=checkbox]:checked::after { left: 23px }
+input[type=range] { accent-color: var(--main); width: 200px }
+select, button { font: inherit; font-size: 15px; min-height: 38px; padding: 0 12px; border: 1px solid var(--field); border-radius: 8px; background: var(--bg); color: var(--ink) }
+button { cursor: pointer }
+kbd { font: 600 14px ui-monospace, Menlo, monospace; border: 1px solid var(--field); border-radius: 6px; padding: 3px 8px; margin-inline-end: 10px }
+:focus-visible { outline: 2px solid var(--main); outline-offset: 2px }
+dl { display: grid; grid-template-columns: 180px 1fr; gap: 10px 24px; margin: 0 } dt { font-weight: 600 } dd { margin: 0; color: var(--soft) }
+@media (max-width: 760px) { .try, dl { grid-template-columns: minmax(0, 1fr) } dd { margin-bottom: 8px } input[type=range] { width: 130px } }
+</style></head><body>
+<header><img src="icon128.png" alt=""><div><h1>Text Focus</h1><p>Select text on any page and a small menu appears beside it.</p></div></header>
+<p id="blocked" hidden>Chrome doesn’t let extensions work on the page you came from. You can try Text Focus on the text below, or on any website.</p>
+<main>
+<section><h2>Try it here</h2><p>Select a paragraph to read it with the rest dimmed. Select just a name to see who or what it is. Select part of the table to sort and filter it.</p>
+<div class="try"><article><p>In July 1999 Eileen Collins became the first woman to command a Space Shuttle mission. The NASA astronaut had been a test pilot in the Air Force before that, and had taught mathematics.</p><p>The flight carried a large telescope into orbit. It studies X-rays from hot places in the universe, such as the remains of exploded stars, and it was built to work far above the air, which blocks those rays before they reach the ground.</p></article>
+<table><caption hidden>Planets</caption><thead><tr><th>Planet</th><th>Diameter</th><th>From the Sun</th></tr></thead><tbody>
+<tr><td>Mercury</td><td>4,879 km</td><td>58 million km</td></tr><tr><td>Venus</td><td>12,104 km</td><td>108 million km</td></tr><tr><td>Earth</td><td>12,756 km</td><td>150 million km</td></tr><tr><td>Mars</td><td>6,792 km</td><td>228 million km</td></tr><tr><td>Jupiter</td><td>142,984 km</td><td>778 million km</td></tr><tr><td>Saturn</td><td>120,536 km</td><td>1,432 million km</td></tr></tbody></table></div></section>
+<section id="settings"><h2>Settings</h2>
+<label class="row"><div>Menu beside selected text<span>When off, use the toolbar button or the shortcut.</span></div><input type="checkbox" id="button"></label>
+<label class="row"><div>Reading line follows the mouse<span>The arrow keys and dragging the timer always work.</span></div><input type="checkbox" id="followMouse"></label>
+<label class="row"><div>How dark the rest of the page gets</div><input type="range" id="dim" min="0.4" max="0.95" step="0.05"></label>
+<label class="row"><div>Appearance</div><select id="theme"><option value="auto">Same as my computer</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<div class="row"><div>Shortcut for focus</div><div><kbd id="keys"></kbd><button id="change">Change</button></div></div></section>
+<section><h2>What leaves your browser</h2><p>Text Focus has no account and collects nothing about you.</p>
+<dl><dt>Focus, sort and filter</dt><dd>Nothing is sent.</dd><dt>What is this?</dt><dd>Only when you press it, the words you selected go to Wikipedia. Facts come from Wikidata and photos from Wikimedia.</dd></dl></section>
+</main>
+<script src="ui.js"></script><script src="tables.js"></script><script src="card.js"></script><script src="textfocus.js"></script><script src="welcome.js"></script>
+</body></html>

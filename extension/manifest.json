@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Text Focus",
+  "version": "1.0.0",
+  "description": "Select text on any page: read it with the rest dimmed, sort and filter a table, or see who or what a name is.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Text Focus: read the selected text",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "ui.js",
+        "tables.js",
+        "card.js",
+        "textfocus.js"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "https://*.wikipedia.org/*",
+    "https://www.wikidata.org/*",
+    "https://*.wikimedia.org/*"
+  ],
+  "options_page": "welcome.html"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "text-focus",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A Chrome extension for reading and understanding the text you select.",
+  "scripts": {
+    "test": "node test/lookup.mjs && node test/values.js",
+    "demo": "sh tools/sync.sh && npx http-server demo"
+  },
+  "devDependencies": {
+    "playwright": "*"
+  }
+}
